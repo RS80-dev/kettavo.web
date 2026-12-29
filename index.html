@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kettavo — Kettlebell-Training mit Trainerin Pauli</title>
+    <meta name="description" content="Kettavo: Kettlebell-Training für iPhone, iPad und Apple TV. Trainerin Pauli zeigt jede Übung im Video und sagt an, was kommt. Ohne Konto, ohne Abo.">
+    <!-- Sobald die App im Store ist: <meta name="apple-itunes-app" content="app-id=APP-ID"> -->
+    <meta property="og:title" content="Kettavo — Kettlebell-Training mit Trainerin Pauli">
+    <meta property="og:description" content="Eine Kettlebell, zehn Minuten, los. Auf iPhone, iPad und Apple TV, ohne Abo.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kettavo.nexusrs.com">
+    <meta property="og:site_name" content="Kettavo">
+    <meta property="og:image" content="https://kettavo.nexusrs.com/pauli-begruessung.jpg">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kettavo — Kettlebell-Training mit Trainerin Pauli">
+    <meta name="twitter:description" content="Eine Kettlebell, zehn Minuten, los. Auf iPhone, iPad und Apple TV, ohne Abo.">
+    <meta name="twitter:image" content="https://kettavo.nexusrs.com/pauli-begruessung.jpg">
+    <link rel="canonical" href="https://kettavo.nexusrs.com">
+    <link rel="icon" type="image/png" href="app-icon.png">
+    <link rel="apple-touch-icon" href="app-icon.png">
+    <style>
+        :root {
+            --night: #0a1228;
+            --night-2: #111c3a;
+            --surface: #16224a;
+            --hairline: rgba(255,255,255,0.10);
+            --ink: #f5f3ef;
+            --ink-muted: #b3bad0;
+            --ink-subtle: #7f88a6;
+            --accent: #ff8570;
+            --accent-deep: #f0624b;
+            --radius: 20px;
+            --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font); color: var(--ink); background: var(--night); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+        /* Sprache: alles mit lang="en" ist ausgeblendet, bis body.en gesetzt ist. */
+        body [lang="en"] { display: none; }
+        body.en [lang="de"] { display: none; }
+        body.en [lang="en"] { display: block; }
+        body.en span[lang="en"] { display: inline; }
+        body.en nav[lang="en"] { display: flex; }
+        body.en img[lang="en"] { display: inline; }
+
+        .lang-switch {
+            position: fixed; top: 20px; right: 20px; z-index: 100; display: flex; gap: 2px;
+            background: rgba(10,18,40,0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border-radius: 10px; padding: 3px; border: 1px solid var(--hairline);
+        }
+        .lang-switch button {
+            font-family: var(--font); font-size: 13px; font-weight: 500; padding: 6px 14px; border: none;
+            border-radius: 8px; cursor: pointer; background: transparent; color: var(--ink-muted); transition: all .25s ease;
+        }
+        .lang-switch button.active { background: rgba(255,255,255,0.14); color: var(--ink); }
+
+        .hero {
+            position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+            padding: 96px 24px 56px;
+            background: radial-gradient(ellipse 80% 60% at 50% 0%, #1a2a5c 0%, var(--night) 70%);
+        }
+        .hero-icon { width: 104px; height: 104px; border-radius: 24px; box-shadow: 0 12px 40px rgba(255,133,112,0.25); margin-bottom: 26px; }
+        .wordmark { font-size: clamp(52px, 11vw, 92px); font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+        .wordmark small { display: block; font-size: 14px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-top: 16px; font-weight: 600; }
+        .hero-tagline { font-size: clamp(19px, 2.6vw, 24px); color: var(--ink-muted); margin: 26px 0 32px; line-height: 1.4; max-width: 32ch; }
+        .app-store-badge { display: inline-block; }
+        .app-store-badge img { height: 54px; }
+        .app-store-badge:not([href]) { opacity: .55; cursor: default; }
+        .hero-note { margin-top: 16px; font-size: 14px; color: var(--ink-subtle); }
+
+        .stage { padding: 0 24px 80px; }
+        .stage-frame {
+            max-width: 960px; margin: 0 auto; border-radius: 28px; overflow: hidden; border: 1px solid var(--hairline);
+            box-shadow: 0 30px 80px rgba(0,0,0,.5); background: #000; aspect-ratio: 16 / 9;
+        }
+        .stage-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .stage-caption { text-align: center; margin-top: 16px; font-size: 14px; color: var(--ink-subtle); }
+
+        .section-label { text-align: center; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 14px; }
+        .section-title { text-align: center; font-size: clamp(28px, 4.5vw, 40px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 44px; }
+
+        .features { padding: 40px 24px 80px; }
+        .features-inner { max-width: 960px; margin: 0 auto; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+        .card { background: var(--night-2); border: 1px solid var(--hairline); border-radius: var(--radius); padding: 26px 24px; }
+        .card .glyph { width: 40px; height: 40px; border-radius: 12px; background: rgba(255,133,112,0.14); color: var(--accent); display: grid; place-items: center; margin-bottom: 16px; }
+        .card .glyph svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .card h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+        .card p { font-size: 15px; color: var(--ink-muted); line-height: 1.55; }
+
+        .split { padding: 20px 24px 80px; }
+        .split-inner { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: center; }
+        .split-inner video { width: 100%; border-radius: 24px; border: 1px solid var(--hairline); display: block; aspect-ratio: 16 / 9; object-fit: cover; }
+        .split h2 { font-size: clamp(26px, 4vw, 34px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 14px; }
+        .split p { color: var(--ink-muted); font-size: 16px; line-height: 1.6; margin-bottom: 12px; }
+        @media (max-width: 760px) { .split-inner { grid-template-columns: 1fr; } }
+
+        .pricing { padding: 20px 24px 80px; }
+        .pricing-inner { max-width: 960px; margin: 0 auto; }
+        .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+        .plan { background: var(--night-2); border: 1px solid var(--hairline); border-radius: var(--radius); padding: 28px 24px; }
+        .plan.paid { border-color: rgba(255,133,112,0.45); }
+        .plan h3 { font-size: 18px; font-weight: 600; }
+        .plan .price { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; margin: 10px 0 4px; }
+        .plan .once { font-size: 13px; color: var(--accent); font-weight: 600; letter-spacing: .04em; margin-bottom: 14px; }
+        .plan ul { list-style: none; }
+        .plan li { font-size: 15px; color: var(--ink-muted); line-height: 1.5; padding: 6px 0 6px 22px; position: relative; }
+        .plan li::before { content: ""; position: absolute; left: 2px; top: 14px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+        .pricing-note { text-align: center; margin-top: 22px; font-size: 14px; color: var(--ink-subtle); line-height: 1.5; }
+
+        .notice { padding: 0 24px 80px; }
+        .notice-inner { max-width: 720px; margin: 0 auto; text-align: center; background: var(--surface); border-radius: 28px; padding: 40px 28px; border: 1px solid var(--hairline); }
+        .notice h2 { font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+        .notice p { color: var(--ink-muted); font-size: 15px; line-height: 1.6; max-width: 56ch; margin: 0 auto 10px; }
+
+        footer { padding: 30px 24px 50px; text-align: center; border-top: 1px solid var(--hairline); }
+        .footer-links { display: none; justify-content: center; gap: 22px; flex-wrap: wrap; font-size: 14px; }
+        .footer-links[lang="de"] { display: flex; }
+        body.en .footer-links[lang="de"] { display: none; }
+        .footer-links a { color: var(--ink-muted); text-decoration: none; }
+        .footer-links a:hover { color: var(--ink); }
+        .footer-copy { margin-top: 14px; font-size: 13px; color: var(--ink-subtle); }
+    </style>
+</head>
+<body>
+    <div class="lang-switch" role="tablist">
+        <button id="btn-de" class="active" role="tab" aria-selected="true" onclick="switchLang('de')">Deutsch</button>
+        <button id="btn-en" role="tab" aria-selected="false" onclick="switchLang('en')">English</button>
+    </div>
+
+    <section class="hero">
+        <img class="hero-icon" src="app-icon.png" alt="" width="104" height="104">
+        <h1 class="wordmark">Kettavo<small><span lang="de">Kettlebell-Training</span><span lang="en">Kettlebell workouts</span></small></h1>
+        <p class="hero-tagline" lang="de">Eine Kettlebell, zehn Minuten, los. Pauli zeigt dir jede Übung und sagt an, was kommt.</p>
+        <p class="hero-tagline" lang="en">One kettlebell, ten minutes, go. Pauli shows you every exercise and calls out what’s next.</p>
+        <!-- Sobald die App im Store ist: href="https://apps.apple.com/app/idAPP-ID" ergänzen und die Zeile „Bald im App Store“ entfernen. -->
+        <a class="app-store-badge" aria-label="App Store">
+            <img lang="de" src="badge-de-white.svg" alt="Laden im App Store">
+            <img lang="en" src="badge-en-white.svg" alt="Download on the App Store">
+        </a>
+        <p class="hero-note" lang="de">Bald im App Store. Für iPhone, iPad und Apple TV, ohne Konto und ohne Abo.</p>
+        <p class="hero-note" lang="en">Coming soon to the App Store. For iPhone, iPad and Apple TV, no account, no subscription.</p>
+    </section>
+
+    <section class="stage">
+        <div class="stage-frame">
+            <video src="pauli-begruessung.mp4" poster="pauli-begruessung.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Pauli winkt im Trainingsraum"></video>
+        </div>
+        <p class="stage-caption" lang="de">Das ist Pauli. Sie macht jede Übung mit.</p>
+        <p class="stage-caption" lang="en">Meet Pauli. She trains along with every exercise.</p>
+    </section>
+
+    <section class="features">
+        <div class="features-inner">
+            <p class="section-label" lang="de">Was Kettavo kann</p>
+            <p class="section-label" lang="en">What Kettavo does</p>
+            <h2 class="section-title" lang="de">Training, das du wirklich anfängst.</h2>
+            <h2 class="section-title" lang="en">Training you actually start.</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="glyph"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
+                    <div lang="de"><h3>Sofort loslegen</h3><p>Dauer, Level und Fokus wählen, auf Starten tippen. Kettavo stellt dir ein Workout zusammen, immer mit Aufwärmen und ruhigem Ausklang.</p></div>
+                    <div lang="en"><h3>Start right away</h3><p>Pick a duration, level and focus, then tap Start. Kettavo puts a workout together for you, always with a warm-up and a calm cool-down.</p></div>
+                </div>
+                <div class="card">
+                    <div class="glyph"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+                    <div lang="de"><h3>Übungen sauber lernen</h3><p>14 Übungen von Kreuzheben bis Turkish Get-up, mit Zeitlupe, Etappen, Technikhinweisen und typischen Fehlern. Einarmige Übungen siehst du von beiden Seiten.</p></div>
+                    <div lang="en"><h3>Learn clean technique</h3><p>14 exercises from the deadlift to the Turkish get-up, with slow motion, step-by-step stages, technique cues and common mistakes. One-arm exercises show both sides.</p></div>
+                </div>
+                <div class="card">
+                    <div class="glyph"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+                    <div lang="de"><h3>Fertige und eigene Workouts</h3><p>Zehn Workouts von 10 bis 30 Minuten, für Einsteiger bis Fortgeschrittene. Oder du baust dir dein eigenes.</p></div>
+                    <div lang="en"><h3>Ready-made and your own</h3><p>Ten workouts from 10 to 30 minutes, from beginner to advanced. Or build your own.</p></div>
+                </div>
+                <div class="card">
+                    <div class="glyph"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/></svg></div>
+                    <div lang="de"><h3>Dranbleiben</h3><p>Wochenziel, Verlauf und Meilensteine. Ruhetage gehören dazu und werden nicht bestraft.</p></div>
+                    <div lang="en"><h3>Keep going</h3><p>Weekly goal, history and milestones. Rest days are part of it and never punished.</p></div>
+                </div>
+                <div class="card">
+                    <div class="glyph"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6"/></svg></div>
+                    <div lang="de"><h3>Auf allen Geräten</h3><p>iPhone, iPad und Apple TV. Dein Verlauf gleicht sich über deine eigene iCloud ab. Auf Wunsch sichert Kettavo deine Workouts in Apple Health.</p></div>
+                    <div lang="en"><h3>On all your devices</h3><p>iPhone, iPad and Apple TV. Your history syncs through your own iCloud. If you like, Kettavo saves your workouts to Apple Health.</p></div>
+                </div>
+                <div class="card">
+                    <div class="glyph"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div>
+                    <div lang="de"><h3>Bleibt bei dir</h3><p>Kein Konto, keine Werbung, keine Analyse. Videos und Ansagen laufen auch ohne Internet, jede Ansage steht auch als Text da.</p></div>
+                    <div lang="en"><h3>Stays with you</h3><p>No account, no ads, no analytics. Videos and voice cues work offline, and every cue is also shown as text.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="split">
+        <div class="split-inner">
+            <video src="pauli-swing.mp4" poster="pauli-swing.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Pauli zeigt den Kettlebell-Swing"></video>
+            <div>
+                <div lang="de">
+                    <h2>Sie zeigt es. Du machst mit.</h2>
+                    <p>Pauli führt jede Übung als Video vor, zählt herunter und sagt an, was als Nächstes kommt. In der Pause siehst du schon die nächste Übung.</p>
+                    <p>Im Hochformat, im Querformat oder groß auf dem Fernseher.</p>
+                </div>
+                <div lang="en">
+                    <h2>She shows it. You follow.</h2>
+                    <p>Pauli demonstrates every exercise on video, counts you down and tells you what’s next. During the break you already see the next exercise.</p>
+                    <p>In portrait, in landscape or big on your TV.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing">
+        <div class="pricing-inner">
+            <p class="section-label" lang="de">Preise</p>
+            <p class="section-label" lang="en">Pricing</p>
+            <h2 class="section-title" lang="de">Kostenlos starten. Einmal kaufen, kein Abo.</h2>
+            <h2 class="section-title" lang="en">Start free. Buy once, no subscription.</h2>
+            <div class="plans">
+                <div class="plan">
+                    <div lang="de"><h3>Grundlagen</h3><p class="price">0 €</p><p class="once">Dauerhaft kostenlos</p>
+                        <ul><li>Sechs Übungen</li><li>Drei Workouts</li><li>Schnellstart mit 10 Minuten</li><li>Ein eigenes Workout</li></ul></div>
+                    <div lang="en"><h3>Basics</h3><p class="price">€0</p><p class="once">Free forever</p>
+                        <ul><li>Six exercises</li><li>Three workouts</li><li>10-minute quick start</li><li>One workout of your own</li></ul></div>
+                </div>
+                <div class="plan paid">
+                    <div lang="de"><h3>6-Wochen-Programm</h3><p class="price">9,99 €</p><p class="once">Einmaliger Kauf</p>
+                        <ul><li>18 Workouts, drei Einheiten pro Woche, die aufeinander aufbauen</li><li>Dazu alles freigeschaltet</li></ul></div>
+                    <div lang="en"><h3>6-week program</h3><p class="price">€9.99</p><p class="once">One-time purchase</p>
+                        <ul><li>18 workouts, three sessions a week that build on each other</li><li>Plus everything unlocked</li></ul></div>
+                </div>
+                <div class="plan paid">
+                    <div lang="de"><h3>Get-up-Kurs</h3><p class="price">6,99 €</p><p class="once">Einmaliger Kauf</p>
+                        <ul><li>12 Workouts rund um den Turkish Get-up</li><li>Dazu alles freigeschaltet</li></ul></div>
+                    <div lang="en"><h3>Get-up course</h3><p class="price">€6.99</p><p class="once">One-time purchase</p>
+                        <ul><li>12 workouts built around the Turkish get-up</li><li>Plus everything unlocked</li></ul></div>
+                </div>
+            </div>
+            <p class="pricing-note" lang="de">Jeder der beiden Käufe schaltet auch alle Übungen, alle Workouts, den ganzen Schnellstart und beliebig viele eigene Workouts frei. Maßgeblich ist der Preis im App Store, er kann je nach Land abweichen.</p>
+            <p class="pricing-note" lang="en">Each of the two purchases also unlocks all exercises, all workouts, the full quick start and unlimited workouts of your own. The price shown in the App Store applies and may vary by country.</p>
+        </div>
+    </section>
+
+    <section class="notice">
+        <div class="notice-inner">
+            <h2 lang="de">Gut zu wissen</h2>
+            <h2 lang="en">Good to know</h2>
+            <p lang="de">Pauli gibt es nicht wirklich. Bilder, Videos und Stimme der Trainerin sind mit KI erzeugt.</p>
+            <p lang="en">Pauli is not a real person. The trainer’s images, videos and voice were created with AI.</p>
+            <p lang="de">Kettavo ersetzt keine ärztliche Beratung. Kläre bei Beschwerden, Verletzungen oder Schwangerschaft vorher ärztlich ab, ob das Training für dich passt.</p>
+            <p lang="en">Kettavo is no substitute for medical advice. If you have pain, an injury or are pregnant, ask your doctor first whether this training is right for you.</p>
+        </div>
+    </section>
+
+    <footer>
+        <nav class="footer-links" lang="de">
+            <a href="privacy.html">Datenschutzerklärung</a>
+            <a href="terms.html">Nutzungsbedingungen</a>
+            <a href="impressum.html">Impressum</a>
+            <a href="mailto:support@nexusrs.com">Kontakt</a>
+        </nav>
+        <nav class="footer-links" lang="en">
+            <a href="privacy.html#en">Privacy Policy</a>
+            <a href="terms.html#en">Terms of Use</a>
+            <a href="impressum.html#en">Legal Notice</a>
+            <a href="mailto:support@nexusrs.com">Contact</a>
+        </nav>
+        <p class="footer-copy">&copy; 2026 Nexus RS</p>
+    </footer>
+
+    <script>
+        function switchLang(lang) {
+            document.body.classList.toggle('en', lang === 'en');
+            ['de', 'en'].forEach(function (s) {
+                var btn = document.getElementById('btn-' + s);
+                btn.classList.toggle('active', lang === s);
+                btn.setAttribute('aria-selected', lang === s);
+            });
+            document.documentElement.lang = lang;
+            try { localStorage.setItem('lang', lang); } catch (e) {}
+        }
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('lang'); } catch (e) {}
+            var nav = (navigator.language || '').toLowerCase();
+            if (saved === 'en' || (!saved && !nav.startsWith('de'))) switchLang('en');
+        })();
+    </script>
+</body>
+</html>
